@@ -12,10 +12,7 @@ IdentityFile ~/.ssh/id_ed25519
 
 Host *
   UseRoaming no
-
-Host charmeleon
-  User andrew
-  HostName 192.168.2.5
+  KexAlgorithms ^mlkem768x25519-sha256
 
 Host andrew.console.splice.org.uk
 IdentityFile ~/.ssh/xen-shell-hydrae.key
