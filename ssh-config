@@ -1,18 +1,22 @@
-# Added by OrbStack: 'orb' SSH host for Linux machines
-# This only works if it's at the top of ssh_config (before any Host blocks).
-# This won't be added again if you remove it.
-Include ~/.orbstack/ssh/config
-
 CanonicalizeHostname yes
-
 AddKeysToAgent yes
+IdentitiesOnly yes
 
-IdentityFile ~/.ssh/id_ecdsa
-IdentityFile ~/.ssh/id_ed25519
+Host github.com gitlab.com andrew.console.splice.org.uk tape.splice.org.uk
+    Tag PreQS
+
+Match tagged PreQS
+    IdentityFile ~/.ssh/id_ecdsa
+    PubkeyAcceptedAlgorithms ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+
+Match !tagged PreQS
+    IdentityFile ~/.ssh/id_mldsa44_ed25519
+    PubkeyAcceptedAlgorithms ssh-mldsa44-ed25519
+    HostKeyAlgorithms ssh-mldsa44-ed25519
 
 Host *
-  UseRoaming no
-  KexAlgorithms ^mlkem768x25519-sha256
+    KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512
+    GlobalKnownHostsFile ~/.ssh/global_known_hosts /etc/ssh/ssh_known_hosts /etc/ssh/ssh_known_hosts2
 
 Host andrew.console.splice.org.uk
 IdentityFile ~/.ssh/xen-shell-hydrae.key

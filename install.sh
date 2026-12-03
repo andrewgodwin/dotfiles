@@ -34,6 +34,7 @@ mkdir -p $HOME/.config/zed/
 ln -sf $SCRIPT_DIR/zed-settings.json $HOME/.config/zed/settings.json
 mkdir -p $HOME/.ssh
 ln -sf $SCRIPT_DIR/ssh-config $HOME/.ssh/config
+ln -sf $SCRIPT_DIR/ssh-global-known-hosts $HOME/.ssh/global_known_hosts
 if [ -d ~/Sync ]; then
     install -m 600 ~/Sync/Dotfiles/.ssh/id_ecdsa ~/.ssh/id_ecdsa
     install -m 600 ~/Sync/Dotfiles/.ssh/id_ecdsa.pub ~/.ssh/id_ecdsa.pub
