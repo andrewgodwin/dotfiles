@@ -131,16 +131,9 @@ if [ -e /etc/bash_completion ]; then
     . /etc/bash_completion
 fi
 
-# Ensure that we have an ssh config with AddKeysToAgent set to true
-if [ -e ~/.ssh/config ]; then
-    if [ ! -f ~/.ssh/config ] || ! cat ~/.ssh/config | grep AddKeysToAgent | grep yes > /dev/null; then
-        echo "AddKeysToAgent  yes" >> ~/.ssh/config
-    fi
-fi
-
 # If keychain is available, load it as a session
 if type keychain >/dev/null 2>/dev/null && [ -e $HOME/.ssh/id_ecdsa ]; then
-    keychain -q --nogui $HOME/.ssh/id_ecdsa $HOME/.ssh/id_ed25519
+    keychain -q --nogui $HOME/.ssh/id_ecdsa $HOME/.ssh/id_mldsa44_ed25519
     source $HOME/.keychain/$HOSTNAME-sh
 fi
 
