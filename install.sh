@@ -44,10 +44,12 @@ if [ -d ~/Sync ]; then
     install -m 600 ~/Sync/Dotfiles/.ssh/id_mldsa44_ed25519.pub ~/.ssh/id_mldsa44_ed25519.pub
 fi
 
-
-
-# Link workstation-specific dotfiles
+# Workstation-specific config
 if [ "$MODE" = "workstation" ]; then
+    # Standard home directories
+    mkdir -p $HOME/Programs $HOME/Projects $HOME/Tools $HOME/Scratch
+
+    # Workstation git config (always use SSH)
     ln -sf $SCRIPT_DIR/.gitconfig.workstation $HOME/.gitconfig.workstation
 
     # Plasma virtual keyboard layout overlay (custom fallback main.qml, with
@@ -61,6 +63,16 @@ if [ "$MODE" = "workstation" ]; then
         ln -sf $SYS_PLASMA_LAYOUTS/fallback/$f $PLASMA_LAYOUTS/fallback/$f
     done
     ln -sf $SCRIPT_DIR/plasma-keyboard-layouts/main.qml $PLASMA_LAYOUTS/fallback/main.qml
+
+    # KDE settings (each script in kde/ configures one area)
+    if command -v kwriteconfig6 &> /dev/null; then
+        for script in $SCRIPT_DIR/kde/*; do
+            if [ -x "$script" ]; then
+                echo "Applying KDE settings: $(basename $script)"
+                "$script" || echo "Warning: $(basename $script) failed"
+            fi
+        done
+    fi
 fi
 
 # Package installation (Linux only)
