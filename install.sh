@@ -81,7 +81,7 @@ if [ "$MODE" = "workstation" ]; then
     # KDE settings (each script in kde/ configures one area)
     if command -v kwriteconfig6 &> /dev/null; then
         for script in $SCRIPT_DIR/kde/*; do
-            if [ -x "$script" ]; then
+            if [ -f "$script" ] && [ -x "$script" ]; then
                 step "Applying KDE settings: $(basename $script)"
                 "$script" || echo "Warning: $(basename $script) failed"
             fi
