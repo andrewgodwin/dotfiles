@@ -106,7 +106,7 @@ if [ "$OS" = "Linux" ]; then
         step "Installing Flatpak packages"
         flatpak install --system -y $(cat "$SCRIPT_DIR/packages/bazzite-desktop-flatpak")
         step "Installing DNF layered packages"
-        sudo rpm-ostree install --idempotent --allow-inactive --apply-live $(cat "$SCRIPT_DIR/packages/bazzite-desktop-dnf")
+        sudo rpm-ostree install --idempotent --allow-inactive --apply-live -y $(cat "$SCRIPT_DIR/packages/bazzite-desktop-dnf")
 
     # Install common packages on Fedora
     elif [ -f "/usr/bin/dnf" ]; then
