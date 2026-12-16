@@ -4,8 +4,9 @@ IdentitiesOnly yes
 
 Match exec "test $(uname) = Darwin"
     PKCS11Provider /opt/homebrew/lib/libykcs11.dylib
-
-Match exec "test $(uname) = Linux"
+Match exec "test -r /usr/lib64/libykcs11.so.2"
+    PKCS11Provider /usr/lib64/libykcs11.so.2
+Match exec "test -r /usr/lib/x86_64-linux-gnu/libykcs11.so"
     PKCS11Provider /usr/lib/x86_64-linux-gnu/libykcs11.so
 
 Host github.com gitlab.com andrew.console.splice.org.uk tape.splice.org.uk
