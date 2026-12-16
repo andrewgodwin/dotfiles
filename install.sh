@@ -105,6 +105,8 @@ if [ "$OS" = "Linux" ]; then
         brew install $(cat "$SCRIPT_DIR/packages/bazzite-desktop-homebrew")
         step "Installing Flatpak packages"
         flatpak install --system -y $(cat "$SCRIPT_DIR/packages/bazzite-desktop-flatpak")
+        step "Installing DNF layered packages"
+        sudo rpm-ostree install --apply-live $(cat "$SCRIPT_DIR/packages/bazzite-desktop-dnf")
 
     # Install common packages on Fedora
     elif [ -f "/usr/bin/dnf" ]; then

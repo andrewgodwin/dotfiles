@@ -132,10 +132,10 @@ if [ -e /etc/bash_completion ]; then
 fi
 
 # If keychain is available, load it as a session
-if type keychain >/dev/null 2>/dev/null && [ -e $HOME/.ssh/id_ecdsa ]; then
-    keychain -q --nogui $HOME/.ssh/id_ecdsa $HOME/.ssh/id_mldsa44_ed25519
-    source $HOME/.keychain/$HOSTNAME-sh
-fi
+# if type keychain >/dev/null 2>/dev/null && [ -e $HOME/.ssh/id_ecdsa ]; then
+#     keychain -q --nogui $HOME/.ssh/id_ecdsa $HOME/.ssh/id_mldsa44_ed25519
+#     source $HOME/.keychain/$HOSTNAME-sh
+# fi
 
 # Python
 export PYENV_ROOT="$HOME/.pyenv"

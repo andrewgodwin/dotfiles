@@ -1,5 +1,6 @@
 htop
-keychain
 mosh
 syncthing
 keepassxc
+yubico-piv-tool
+yubikey-manager
