@@ -88,7 +88,7 @@ if [ "$MODE" = "workstation" ]; then
     fi
 else
     step "Installing authorized keys"
-    ln -sf $SCRIPT_DIR/ssh-authorized-keys $HOME/.ssh/authorized_keys2
+    install -m 600 $SCRIPT_DIR/ssh-authorized-keys $HOME/.ssh/authorized_keys2
 fi
 
 # Package installation (Linux only)
