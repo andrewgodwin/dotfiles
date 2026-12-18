@@ -9,7 +9,7 @@ Match exec "test -r /usr/lib64/libykcs11.so.2"
 Match exec "test -r /usr/lib/x86_64-linux-gnu/libykcs11.so"
     PKCS11Provider /usr/lib/x86_64-linux-gnu/libykcs11.so
 
-Host github.com gitlab.com andrew.console.splice.org.uk tape.splice.org.uk
+Host github.com gitlab.com *.splice.org.uk
     Tag Insecure
 
 Match tagged Insecure
@@ -30,4 +30,7 @@ Host andrew.console.splice.org.uk
     IdentityFile ~/.ssh/xen-shell-hydrae.key
 
 Host cable.splice.org.uk
+    IdentityFile ~/.ssh/xen-shell-hydrae.key
+
+Host string.splice.org.uk
     IdentityFile ~/.ssh/xen-shell-hydrae.key
