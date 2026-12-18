@@ -29,5 +29,5 @@ Host *
 Host andrew.console.splice.org.uk
     IdentityFile ~/.ssh/xen-shell-hydrae.key
 
-Host tape.splice.org.uk
+Host cable.splice.org.uk
     IdentityFile ~/.ssh/xen-shell-hydrae.key
