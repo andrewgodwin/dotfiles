@@ -1,5 +1,7 @@
 #!/bin/bash
 
+set -e
+
 # Parse arguments
 if [ $# -eq 0 ]; then
     echo "Usage: $0 <server|workstation>"
