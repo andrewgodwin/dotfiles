@@ -44,6 +44,9 @@ ln -sf $SCRIPT_DIR/.tmux.conf $HOME/.tmux.conf
 ln -sfn $SCRIPT_DIR/bin $HOME/bin
 mkdir -p $HOME/.config/zed/
 ln -sf $SCRIPT_DIR/zed-settings.json $HOME/.config/zed/settings.json
+# Hide Zed's recent remote projects lists from git (see .gitattributes)
+git -C "$SCRIPT_DIR" config filter.zed-projects.clean "python3 git-filters/zed-projects.py"
+git -C "$SCRIPT_DIR" config filter.zed-projects.smudge cat
 mkdir -p $HOME/.ssh
 ln -sf $SCRIPT_DIR/ssh-config $HOME/.ssh/config
 ln -sf $SCRIPT_DIR/ssh-global-known-hosts $HOME/.ssh/global_known_hosts

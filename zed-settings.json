@@ -13,10 +13,14 @@
   "preferred_line_length": 119,
   "soft_wrap": "bounded",
   "agent": {
+    "thinking_display": "preview",
+    "expand_edit_card": false,
+    "expand_terminal_card": false,
     "dock": "right",
     "default_model": {
+      "effort": "max",
       "provider": "openrouter",
-      "model": "qwen/qwen3.8-2.4t-a95b",
+      "model": "~z-ai/glm-latest",
       "enable_thinking": true,
     },
     "favorite_models": [
@@ -41,8 +45,8 @@
     {
       "host": "charmeleon",
       "args": [],
-      "projects": [],
-    },
+      "projects": []
+    }
   ],
   "telemetry": {
     "diagnostics": false,
