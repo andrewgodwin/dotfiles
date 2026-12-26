@@ -93,6 +93,30 @@ title '%~'
 
 # Custom bins
 export PATH="$HOME/bin:$HOME/.local/bin:$PATH"
+
+# If keychain is available, load it as a session
+if (( $+commands[keychain] )); then
+    keychain -q --nogui
+    source "$HOME/.keychain/$HOST-sh"
+fi
+
+# Add the YubiKey PIV agent if it's not already loaded
+yk() {
+    # Apple's built-in launchd agent doesn't support PKCS#11
+    if [[ "$SSH_AUTH_SOCK" == *com.apple.launchd* ]]; then
+        print -u2 "yk: Apple's built-in ssh-agent doesn't support PKCS#11."
+        print -u2 "yk: install keychain (brew install keychain) and start a new shell, or run:"
+        print -u2 "yk:   eval \$(ssh-agent -s)"
+        return 1
+    fi
+    # PKCS#11 provider path varies by platform (see ssh-config)
+    local lib=/usr/lib/x86_64-linux-gnu/libykcs11.so
+    [[ -r /usr/lib64/libykcs11.so.2 ]] && lib=/usr/lib64/libykcs11.so.2
+    [[ "$(uname)" == Darwin ]] && lib=/opt/homebrew/lib/libykcs11.dylib
+    ssh-add -L 2>/dev/null | grep -q 'PIV Authentication' \
+        || ssh-add -s "$lib"
+}
+
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
 eval "$(pyenv init - zsh)"

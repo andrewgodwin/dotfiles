@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# ssh-agent's default PKCS#11 provider whitelist is /usr/lib*/*,/usr/local/lib*/*,
+# which excludes Homebrew's ykcs11 (its realpath lives under /opt/homebrew/Cellar),
+# so "ssh-add -s" fails with "agent refused operation". Widen the whitelist for
+# every agent start; keychain spawns "ssh-agent -s" through PATH, so it gets this.
+
+real=
+for candidate in /opt/homebrew/bin/ssh-agent /usr/bin/ssh-agent /usr/local/bin/ssh-agent; do
+  if [ -x "$candidate" ]; then
+    real="$candidate"
+    break
+  fi
+done
+
+case " $* " in
+  *" -k "*|*" -u "*|*" -V "*)
+    exec "$real" "$@"
+    ;;
+esac
+
+exec "$real" -P '/usr/lib*/*,/usr/local/lib*/*,/opt/homebrew/lib/*,/opt/homebrew/Cellar/*/lib/*' "$@"
