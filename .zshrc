@@ -109,7 +109,7 @@ yk() {
         print -u2 "yk:   eval \$(ssh-agent -s)"
         return 1
     fi
-    # PKCS#11 provider path varies by platform (see ssh-config)
+    # PKCS#11 provider path varies by platform (see ssh/config)
     local lib=/usr/lib/x86_64-linux-gnu/libykcs11.so
     [[ -r /usr/lib64/libykcs11.so.2 ]] && lib=/usr/lib64/libykcs11.so.2
     [[ "$(uname)" == Darwin ]] && lib=/opt/homebrew/lib/libykcs11.dylib

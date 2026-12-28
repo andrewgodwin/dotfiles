@@ -48,15 +48,14 @@ ln -sf $SCRIPT_DIR/zed-settings.json $HOME/.config/zed/settings.json
 git -C "$SCRIPT_DIR" config filter.zed-projects.clean "python3 git-filters/zed-projects.py"
 git -C "$SCRIPT_DIR" config filter.zed-projects.smudge cat
 mkdir -p $HOME/.ssh
-ln -sf $SCRIPT_DIR/ssh-config $HOME/.ssh/config
-ln -sf $SCRIPT_DIR/ssh-global-known-hosts $HOME/.ssh/global_known_hosts
+ln -sf $SCRIPT_DIR/ssh/config $HOME/.ssh/config
+ln -sf $SCRIPT_DIR/ssh/global_known_hosts $HOME/.ssh/global_known_hosts
+step "Installing YubiKey public keys"
+install -m 600 $SCRIPT_DIR/ssh/yubikey-*.pub $HOME/.ssh/
 if [ -d ~/Sync ]; then
     step "Installing SSH keys"
     install -m 600 ~/Sync/Dotfiles/.ssh/id_ecdsa ~/.ssh/id_ecdsa
     install -m 600 ~/Sync/Dotfiles/.ssh/id_ecdsa.pub ~/.ssh/id_ecdsa.pub
-    install -m 600 ~/Sync/Dotfiles/.ssh/yubikey-38746834.pub ~/.ssh/yubikey-38746834.pub
-    install -m 600 ~/Sync/Dotfiles/.ssh/yubikey-38749568.pub ~/.ssh/yubikey-38749568.pub
-    install -m 600 ~/Sync/Dotfiles/.ssh/yubikey-41042261.pub ~/.ssh/yubikey-41042261.pub
 fi
 
 # Workstation-specific config
@@ -93,7 +92,7 @@ if [ "$MODE" = "workstation" ]; then
     fi
 else
     step "Installing authorized keys"
-    install -m 600 $SCRIPT_DIR/ssh-authorized-keys $HOME/.ssh/authorized_keys2
+    install -m 600 $SCRIPT_DIR/ssh/authorized_keys $HOME/.ssh/authorized_keys2
 fi
 
 # Package installation (Linux only)

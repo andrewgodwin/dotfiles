@@ -13,6 +13,7 @@ Host *
     IdentityFile ~/.ssh/yubikey-38746834.pub
     IdentityFile ~/.ssh/yubikey-38749568.pub
     IdentityFile ~/.ssh/yubikey-41042261.pub
+    IdentityFile ~/.ssh/yubikey-42223210.pub
     PubkeyAcceptedAlgorithms ssh-mldsa44-ed25519,rsa-sha2-512
     KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512
     GlobalKnownHostsFile ~/.ssh/global_known_hosts /etc/ssh/ssh_known_hosts /etc/ssh/ssh_known_hosts2
